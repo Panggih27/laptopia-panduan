@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemantauan dan peringatan · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Apa yang diperiksa otomatis, cara membaca menu Pemantauan, pesan peringatan Telegram, dan cara memasangnya.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="pemantauan.html" aria-current="page">Pemantauan dan peringatan</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li><li><a href="verifikasi.html">Status verifikasi panduan</a></li></ul></div></nav>
+<main id="isi"><article><h1>Pemantauan dan peringatan</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#yang-diperiksa">Yang diperiksa</a></li><li><a href="#kapan-peringatan-dikirim">Kapan peringatan dikirim</a></li><li><a href="#membaca-menu-pemantauan">Membaca menu Pemantauan</a></li><li><a href="#yang-perlu-dilakukan-saat-peringatan-datang">Yang perlu dilakukan saat peringatan datang</a></li><li><a href="#memasang-pemantau-teknisi">Memasang pemantau (teknisi)</a></li></ul></nav>
+<p>Pemantau memeriksa server tiap 2 menit dan mengirim pesan Telegram ke admin saat ada yang bermasalah, supaya Anda tahu sebelum pelanggan mengeluh. Pemantau berjalan terpisah dari dashboard dan bot, jadi tetap bekerja walau dashboard atau bot mati.</p>
+<h2 id="yang-diperiksa">Yang diperiksa</h2>
+<div class="table-wrap"><table><thead><tr><th>Pemeriksaan</th><th>Dianggap bermasalah jika</th></tr></thead><tbody><tr><td>Layanan (dashboard, WhatsApp, Telegram, Instagram/Messenger, live chat, konektor, Payment Core)</td><td>Layanan tidak aktif</td></tr><tr><td>Kesehatan bot</td><td>Bot tidak menjawab, WhatsApp putus atau perlu scan QR ulang, status takeover tidak siap</td></tr><tr><td>Dashboard dari internet</td><td>Alamat dashboard tidak terbuka dari luar (misalnya tunnel atau DNS bermasalah)</td></tr><tr><td>Ruang disk</td><td>Terpakai 90% atau lebih</td></tr><tr><td>Cadangan data takeover</td><td>Cadangan terakhir gagal</td></tr><tr><td>Rilis otomatis</td><td>Ada rilis yang gagal terpasang atau menunggu pasang manual</td></tr></tbody></table></div>
+<h2 id="kapan-peringatan-dikirim">Kapan peringatan dikirim</h2>
+<ul><li><strong>Gagal dua kali berturut-turut</strong> (sekitar 4 menit). Satu kegagalan sesaat, misalnya saat layanan restart karena rilis, tidak dikirim.</li><li>Selama masih bermasalah, diingatkan lagi tiap <strong>6 jam</strong>.</li><li>Saat pulih, dikirim kabar <strong>Pulih</strong> beserta lama gangguannya.</li><li>Beberapa masalah dalam satu putaran digabung dalam satu pesan.</li></ul>
+<p>Contoh pesan:</p>
+<pre><code class="lang-text">Laptopia, pemantau server:
+🔴 Kesehatan bot WhatsApp: WhatsApp putus: perlu scan QR ulang (sejak 20 Des, 10.14 WIB).</code></pre>
+<h2 id="membaca-menu-pemantauan">Membaca menu Pemantauan</h2>
+<p>Menu <strong>Pemantauan</strong> di dashboard (Admin dan Owner) menampilkan hasil pemeriksaan terakhir. Yang bermasalah tampil paling atas dengan waktu mulainya.</p>
+<ul><li><strong>&quot;Pemeriksaan terakhir sudah lebih dari 10 menit&quot;</strong>: pemantau di server berhenti, sehingga peringatan juga berhenti. Minta teknisi memeriksanya.</li><li><strong>&quot;Peringatan terakhir gagal terkirim&quot;</strong>: Telegram admin belum aktif atau tokennya salah. Periksa menu <strong>Konektor</strong>, bagian Telegram, lalu tekan Tes.</li></ul>
+<h2 id="yang-perlu-dilakukan-saat-peringatan-datang">Yang perlu dilakukan saat peringatan datang</h2>
+<div class="table-wrap"><table><thead><tr><th>Peringatan</th><th>Langkah</th></tr></thead><tbody><tr><td>WhatsApp putus: perlu scan QR ulang</td><td>Menu WhatsApp, scan QR dengan ponsel toko</td></tr><tr><td>Layanan ... status failed</td><td>Teknisi: <code>journalctl -u &lt;nama-layanan&gt; -n 50</code> lalu <code>systemctl restart &lt;nama-layanan&gt;</code></td></tr><tr><td>Dashboard dari internet: HTTP 5xx / tidak menjawab</td><td>Cek tunnel Cloudflare dan DNS; bila hanya dari luar yang gagal, masalahnya di jalur publik</td></tr><tr><td>Ruang disk terpakai 9x%</td><td>Teknisi: hapus log lama (<code>journalctl --vacuum-time=14d</code>) dan cadangan yang tidak perlu</td></tr><tr><td>Rilis gagal atau menunggu pasang manual</td><td>Lihat halaman Instalasi server, bagian rilis otomatis</td></tr></tbody></table></div>
+<h2 id="memasang-pemantau-teknisi">Memasang pemantau (teknisi)</h2>
+<p>Pemantau memakai Telegram admin yang sudah diatur di menu <strong>Konektor</strong>; tidak ada kunci baru. Jalankan di server sebagai root:</p>
+<pre><code class="lang-bash">sudo /opt/laptopia-digital-guard/deploy/monitor/install-monitor.sh
+laptopia-monitor run
+laptopia-monitor test-alert
+sudo /opt/laptopia-digital-guard/deploy/monitor/install-monitor.sh --enable</code></pre>
+<p>Perintah pertama memasang berkas tanpa menyalakan timer. <code>run</code> menjalankan satu putaran dan mencetak ringkasan; <code>test-alert</code> mengirim pesan uji ke Telegram admin. Nyalakan timer dengan <code>--enable</code> setelah keduanya berhasil. Perintah <code>laptopia-monitor status</code> menampilkan hasil terakhir.</p>
+<aside class="callout info"><p><strong>Catatan:</strong> pemantau tidak ikut deploy otomatis (berkasnya di folder <code>deploy/</code>). Setelah Anda memperbarui repo di server, jalankan ulang <code>install-monitor.sh</code> untuk memperbarui salinannya.</p></aside>
+</article>
+<footer class="pager"><a href="troubleshooting.html">← Troubleshooting</a><a href="privasi.html">Privasi dan data →</a></footer>
+<p class="build">Panduan dibangun 2026-12-20 13:01 UTC</p>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

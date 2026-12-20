@@ -25,7 +25,9 @@
 <ul><li>Nomor atau ID lengkap pelanggan <strong>tidak</strong> dicatat ke spreadsheet; hanya empat digit akhir.</li><li>Kunci, token, dan sandi tidak muncul di layar, log, atau jejak audit.</li><li>Data pelanggan tidak dikirim ke layanan yang tidak Anda aktifkan.</li></ul>
 <h2 id="permintaan-penghapusan-data">Permintaan penghapusan data</h2>
 <p>Saat pelanggan meminta datanya dihapus:</p>
-<ol><li>Verifikasi bahwa peminta adalah pemilik percakapan (balas lewat platform yang sama).</li><li><strong>Hapus riwayat</strong> percakapannya di server (dikerjakan teknisi; riwayat juga terhapus otomatis setelah 30 hari).</li><li><strong>Hapus baris</strong> pelanggan itu di spreadsheet leads.</li><li><strong>Hapus acara</strong> janji servisnya di kalender.</li><li>Konfirmasikan ke pelanggan dalam batas waktu yang Anda janjikan (contoh kebijakan: 14 hari).</li></ol>
+<ol><li>Verifikasi bahwa peminta adalah pemilik percakapan (balas lewat platform yang sama).</li><li>Di dashboard buka menu <strong>Data pelanggan</strong> (hanya Owner). Isi nomor atau ID pelanggan, minimal 4 karakter (misalnya 4 digit akhir nomor WhatsApp). Untuk live chat, isi potongan ID sesi atau nomor yang pernah diketik pengunjung di percakapan.</li><li>Tekan <strong>Hapus data</strong> pada hasil yang benar, lalu masukkan kata sandi akun Anda. Server menghapus riwayat percakapan, ingatan persona, dan catatan status takeover pelanggan itu di semua kanal yang cocok. Penghapusan permanen dan tercatat di audit (hanya platform dan 4 karakter akhir ID, tanpa isi pesan).</li><li><strong>Hapus baris</strong> pelanggan itu di spreadsheet leads. Nomor lengkap sengaja tidak disimpan di sana, jadi cari berdasarkan 4 digit akhir, kanal, dan waktu.</li><li><strong>Hapus acara</strong> janji servisnya di kalender.</li><li>Hapus percakapannya di aplikasi platform bila perlu (WhatsApp, Telegram, Instagram, Messenger). Dashboard tidak bisa menghapus pesan di sisi platform.</li><li>Konfirmasikan ke pelanggan dalam batas waktu yang Anda janjikan (contoh kebijakan: 14 hari).</li></ol>
+<aside class="callout tip"><p><strong>Tips:</strong> jika pencarian tidak menemukan apa pun, datanya mungkin sudah terhapus otomatis (batas 30 hari) atau pelanggan memakai nomor atau akun lain. Coba potongan ID yang berbeda.</p></aside>
+<aside class="callout info"><p><strong>Perhatian:</strong> jika percakapan itu sedang diambil alih Owner, catatan takeover ikut terhapus dan bot menjawab lagi bila pelanggan menulis lagi.</p></aside>
 <h2 id="kebijakan-privasi-toko">Kebijakan privasi toko</h2>
 <p>Halaman kebijakan privasi dan penghapusan data publik diperlukan untuk <strong>Meta App Review</strong> dan sebaiknya ada untuk semua kanal. Isinya minimal: data yang diproses, tujuan, pihak ketiga, retensi, cara meminta penghapusan, dan kontak. Perbarui halaman itu setiap kali Anda mengaktifkan konektor baru yang menyimpan data pelanggan (Sheets, Calendar).</p>
 <aside class="callout warn"><p><strong>Penting:</strong> aktifkan konektor Sheets dan Calendar <strong>setelah</strong> kebijakan privasi diperbarui, bukan sebelumnya.</p></aside>
@@ -33,7 +35,7 @@
 <ul><li>Setiap bot berjalan di akun sistem terpisah; kunci aplikasi luar hanya dipegang layanan konektor.</li><li>Semua perubahan kunci meminta kata sandi akun dan tercatat di audit.</li><li>Batasi akses spreadsheet dan kalender hanya untuk staf yang perlu.</li></ul>
 </article>
 <footer class="pager"><a href="troubleshooting.html">← Troubleshooting</a><a href="faq.html">Pertanyaan umum →</a></footer>
-<p class="build">Panduan dibangun 2026-12-20 11:15 UTC</p>
+<p class="build">Panduan dibangun 2026-12-20 12:05 UTC</p>
 </main>
 </div>
 <script src="assets/search.js" defer></script>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live chat website · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Memasang widget chat di website toko, domain yang diizinkan, dan Turnstile.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html" aria-current="page">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Live chat website</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#memasang-di-website">Memasang di website</a></li><li><a href="#mengizinkan-domain-website">Mengizinkan domain website</a></li><li><a href="#mengaktifkan-turnstile-disarankan">Mengaktifkan Turnstile (disarankan)</a></li><li><a href="#membalas-pengunjung">Membalas pengunjung</a></li><li><a href="#batas-pengaman">Batas pengaman</a></li><li><a href="#masalah-umum">Masalah umum</a></li></ul></nav>
+<p>Widget chat kecil di pojok website. Pengunjung langsung dijawab bot; Anda dapat membalas sendiri dari menu <strong>Live Chat</strong>.</p>
+<h2 id="memasang-di-website">Memasang di website</h2>
+<p>Tempel satu baris sebelum <code>&lt;/body&gt;</code> di halaman website Anda:</p>
+<pre><code class="lang-html">&lt;script src=&quot;https://dashboard.tokoanda.com/chat/widget.js&quot; async
+        data-title=&quot;Nama Toko&quot; data-color=&quot;#0f766e&quot;
+        data-greeting=&quot;Halo! Ada yang bisa kami bantu?&quot;&gt;&lt;/script&gt;</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Atribut</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>data-title</code></td><td>Judul di kepala jendela chat</td></tr><tr><td><code>data-color</code></td><td>Warna utama, hex 6 digit</td></tr><tr><td><code>data-greeting</code></td><td>Sapaan pertama</td></tr><tr><td><code>data-side=&quot;left&quot;</code></td><td>Memindahkan tombol ke kiri</td></tr><tr><td><code>data-bottom=&quot;92&quot;</code></td><td>Menaikkan tombol (piksel dari bawah)</td></tr><tr><td><code>data-turnstile-sitekey</code></td><td>Mengaktifkan Cloudflare Turnstile</td></tr></tbody></table></div>
+<p>Widget memakai Shadow DOM, jadi tampilan website Anda tidak terganggu.</p>
+<h2 id="mengizinkan-domain-website">Mengizinkan domain website</h2>
+<p>Server hanya menerima chat dari domain yang terdaftar. Minta teknisi menambahkan alamat website Anda (misalnya <code>https://www.tokoanda.com</code>) ke daftar domain diizinkan layanan live chat. Tanpa itu, widget muncul tetapi pesan ditolak.</p>
+<h2 id="mengaktifkan-turnstile-disarankan">Mengaktifkan Turnstile (disarankan)</h2>
+<p>Turnstile menahan bot spam tanpa teka-teki bagi pengunjung.</p>
+<ol><li>Di Cloudflare, buat widget Turnstile dan salin <strong>site key</strong> dan <strong>secret key</strong>.</li><li>Pasang <code>TURNSTILE_SECRET</code> di <strong>Rahasia</strong>, bagian &quot;Live Chat Website&quot;.</li><li>Tambahkan <code>data-turnstile-sitekey=&quot;...&quot;</code> pada tag script.</li></ol>
+<h2 id="membalas-pengunjung">Membalas pengunjung</h2>
+<ol><li>Buka menu <strong>Live Chat</strong> di dashboard (peran Operator ke atas).</li><li>Pilih sesi, ketik balasan, kirim.</li><li>Setelah Anda membalas, bot diam untuk pengunjung itu selama 48 jam. Tekan <strong>Aktifkan bot lagi</strong> untuk mengembalikan.</li></ol>
+<h2 id="batas-pengaman">Batas pengaman</h2>
+<p>Per IP maksimal 10 sesi baru per jam; per sesi 15 pesan per menit dan 200 pesan pengunjung; 1000 karakter per pesan; ada batas jawaban AI per hari. Pesan yang melewati batas ditolak dengan sopan.</p>
+<h2 id="masalah-umum">Masalah umum</h2>
+<div class="table-wrap"><table><thead><tr><th>Gejala</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td>Widget tidak muncul</td><td>Tag script salah atau diblokir</td><td>Periksa alamat script dan konsol browser</td></tr><tr><td>Pesan &quot;tidak diizinkan&quot;</td><td>Domain belum terdaftar</td><td>Minta teknisi menambahkan domain</td></tr><tr><td>Bot tidak menjawab</td><td>Penyedia AI bermasalah atau batas harian habis</td><td>Cek <a href="ai-dan-persona.html">AI dan persona</a> dan log layanan</td></tr><tr><td>Turnstile gagal</td><td>Site key dan secret tidak berpasangan</td><td>Pasang ulang keduanya dari widget yang sama</td></tr></tbody></table></div>
+</article>
+<footer class="pager"><a href="meta.html">← Instagram dan Messenger</a><a href="takeover-dan-handoff.html">Takeover dan handoff →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

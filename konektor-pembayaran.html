@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konektor Pembayaran · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Pelanggan menyebut nomor pembayaran, bot menjawab statusnya dari Payment Core.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html" aria-current="page">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Konektor Pembayaran</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#isi-jawaban">Isi jawaban</a></li><li><a href="#prasyarat">Prasyarat</a></li><li><a href="#langkah">Langkah</a></li><li><a href="#menguji">Menguji</a></li><li><a href="#pengaman">Pengaman</a></li><li><a href="#masalah-umum">Masalah umum</a></li></ul></nav>
+<p>Pelanggan yang menulis nomor pembayaran, misalnya <code>LPP-20261206-193847</code>, langsung mendapat jawaban status dari sistem pembayaran Anda, tanpa lewat AI sehingga statusnya tidak bisa dikarang.</p>
+<h2 id="isi-jawaban">Isi jawaban</h2>
+<p>Status (sudah diterima, menunggu pembayaran, sedang diverifikasi, ditolak, kedaluwarsa, atau dibatalkan), total, metode, serta waktu bayar atau batas bayar. <strong>Nomor pesanan dan referensi internal tidak ikut dijawab.</strong> Nomor yang tidak ditemukan dijawab sama persis dengan nomor milik aplikasi lain, supaya nomor tidak bisa ditebak.</p>
+<h2 id="prasyarat">Prasyarat</h2>
+<ul><li>Sistem <strong>Payment Core</strong> yang menerbitkan nomor berformat <code>LPP-YYYYMMDD-NNNNNN</code> dan menyediakan <code>GET /api/v1/payments/{nomor}</code>.</li><li>Satu <strong>kunci aplikasi hanya-baca</strong> (izin <code>payments:read</code>, tanpa izin membuat order). Kunci ini hanya bisa melihat pembayaran milik aplikasi yang menerbitkannya.</li></ul>
+<aside class="callout warn"><p><strong>Penting:</strong> jangan memakai kunci yang juga boleh membuat order. Buat kunci khusus bot dengan izin baca saja, agar bot yang bocor tidak bisa membuat tagihan.</p></aside>
+<h2 id="langkah">Langkah</h2>
+<ol><li>Minta administrator Payment Core membuat pasangan <strong>key id</strong> dan <strong>api key</strong> dengan izin <code>payments:read</code> saja, untuk aplikasi toko Anda.</li><li><strong>Rahasia</strong>, bagian <strong>Konektor</strong>: isi <code>PAYMENT_CORE_KEY_ID</code>, lalu <code>PAYMENT_CORE_API_KEY</code>. API key diuji dengan nomor pembayaran yang pasti tidak ada (jawaban 404 berarti kunci sah).</li><li>Menu <strong>Konektor</strong>, kartu <strong>Pembayaran</strong>: centang <strong>Aktifkan cek status pembayaran</strong>, <strong>Simpan</strong>, lalu <strong>Tes sambungan</strong>.</li><li>Untuk bot buatan, centang &quot;Boleh cek status pembayaran&quot; di form bot. Kayla bawaan sudah boleh.</li></ol>
+<h2 id="menguji">Menguji</h2>
+<p>Kirim ke bot: &quot;Tolong cek pembayaran LPP-xxxxxxxx-xxxxxx&quot; memakai nomor yang benar-benar ada. Nomor yang tidak ada menghasilkan &quot;belum menemukan pembayaran dengan nomor ...&quot;.</p>
+<h2 id="pengaman">Pengaman</h2>
+<ul><li>Satu percakapan dibatasi <strong>5 pengecekan per jam</strong>, dan konektor membatasi 30 permintaan per menit per bot.</li><li>Format nomor diperiksa sebelum menghubungi Payment Core.</li><li>Kunci hanya dipegang layanan konektor.</li></ul>
+<h2 id="masalah-umum">Masalah umum</h2>
+<div class="table-wrap"><table><thead><tr><th>Gejala</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td>&quot;Kunci Payment Core belum lengkap&quot;</td><td>Salah satu dari dua kunci belum diisi</td><td>Isi keduanya di Rahasia</td></tr><tr><td>Tes: &quot;menolak kredensial&quot;</td><td>Pasangan key id dan api key tidak cocok, atau tanpa izin <code>payments:read</code></td><td>Minta kunci baru dari administrator Payment Core</td></tr><tr><td>Bot menjawab &quot;belum bisa dicek&quot;</td><td>Payment Core tidak terjangkau atau error</td><td>Cek layanan Payment Core; coba lagi</td></tr><tr><td>Bot tidak merespons nomor</td><td>Konektor mati, atau bot tidak diberi kemampuan</td><td>Aktifkan kartu dan centang kemampuan</td></tr><tr><td>Selalu &quot;belum menemukan&quot; untuk nomor yang benar</td><td>Nomor milik aplikasi lain, bukan aplikasi pemilik kunci</td><td>Pakai kunci aplikasi yang tepat</td></tr></tbody></table></div>
+<p>Mencabut kunci: administrator Payment Core menonaktifkan kunci itu; bot langsung berhenti bisa mengecek.</p>
+</article>
+<footer class="pager"><a href="konektor-sheets.html">← Konektor Google Sheets</a><a href="konektor-kalender.html">Konektor Google Calendar →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

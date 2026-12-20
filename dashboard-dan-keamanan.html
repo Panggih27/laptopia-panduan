@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard dan keamanan · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Masuk, peran, menu, halaman Rahasia, audit, dan kebiasaan aman.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html" aria-current="page">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Dashboard dan keamanan</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#masuk-pertama-kali">Masuk pertama kali</a></li><li><a href="#peta-menu">Peta menu</a></li><li><a href="#halaman-rahasia">Halaman Rahasia</a></li><li><a href="#jejak-audit">Jejak audit</a></li><li><a href="#kebiasaan-aman">Kebiasaan aman</a></li></ul></nav>
+<h2 id="masuk-pertama-kali">Masuk pertama kali</h2>
+<ol><li>Buka alamat dashboard Anda, misalnya <code>https://dashboard.tokoanda.com</code>.</li><li>Akun <strong>Owner</strong> pertama dibuat oleh teknisi saat pemasangan.</li><li>Staf lain mendaftar lewat halaman pendaftaran, lalu <strong>Owner menyetujui</strong> dan menentukan perannya di menu <strong>Pengguna</strong>. Sebelum disetujui, akun belum bisa masuk.</li><li>Ganti kata sandi bawaan segera setelah masuk pertama.</li></ol>
+<aside class="callout warn"><p><strong>Penting:</strong> gunakan kata sandi panjang yang unik. Halaman Rahasia meminta kata sandi akun Anda untuk setiap perubahan, jadi kata sandi yang lemah melemahkan semuanya.</p></aside>
+<h2 id="peta-menu">Peta menu</h2>
+<div class="table-wrap"><table><thead><tr><th>Menu</th><th>Untuk apa</th></tr></thead><tbody><tr><td>Overview</td><td>Status semua kanal sekilas</td></tr><tr><td>WhatsApp, Telegram</td><td>Status, QR, dan sambung ulang tiap kanal</td></tr><tr><td>Live Chat</td><td>Membalas pengunjung website langsung</td></tr><tr><td>Takeover Owner</td><td>Mengambil alih atau melepas percakapan</td></tr><tr><td>Percakapan</td><td>Ringkasan percakapan tanpa isi pesan</td></tr><tr><td>Bot AI</td><td>Bot bawaan dan bot buatan, serta bot aktif per platform</td></tr><tr><td>Toko</td><td>Katalog Google Sheets dan ongkir</td></tr><tr><td>Konektor</td><td>Telegram, Google Sheets, Pembayaran, Calendar, Drive, Email</td></tr><tr><td>AI dan Persona</td><td>Pilihan penyedia AI, model, kata kunci, dan prompt</td></tr><tr><td>Pengguna</td><td>Menyetujui dan mengatur akun (Owner)</td></tr><tr><td>Keamanan</td><td>Sesi dan jejak audit (Owner)</td></tr><tr><td>Rahasia</td><td>Kunci dan token, hanya ditulis, tidak pernah ditampilkan (Owner)</td></tr></tbody></table></div>
+<h2 id="halaman-rahasia">Halaman Rahasia</h2>
+<p>Semua kunci (token bot, API key, kunci Google, sandi email) dipasang di sini dan <strong>tidak pernah ditampilkan kembali</strong>. Yang terlihat hanya status &quot;Terisi&quot;, enam karakter sidik jari, dan kapan terakhir diubah.</p>
+<p>Cara mengganti satu kunci:</p>
+<ol><li>Buka <strong>Rahasia</strong>, cari barisnya, tekan <strong>Ganti</strong>.</li><li>Tempel nilai baru, isi <strong>kata sandi akun Anda</strong>, lalu simpan.</li><li>Nilai dienkripsi di browser, diuji ke penyedianya bila memungkinkan, lalu diterapkan dan layanan terkait dimulai ulang. Jika uji gagal, <strong>nilai lama tetap dipakai</strong>.</li><li>Hasilnya tampil di jendela yang sama. Perubahan tercatat di jejak audit tanpa nilainya.</li></ol>
+<p>Batas: 15 perubahan per jam per akun. Jika Anda terkena batas, tunggu satu jam sejak perubahan pertama.</p>
+<aside class="callout tip"><p><strong>Tips:</strong> sidik jari berguna untuk membandingkan dua kunci tanpa melihatnya. Dua entri dengan sidik jari sama berarti nilainya sama.</p></aside>
+<h2 id="jejak-audit">Jejak audit</h2>
+<p>Menu <strong>Keamanan</strong> mencatat siapa melakukan apa dan kapan: masuk, perubahan peran, perubahan bot, ambil alih percakapan, perubahan konektor, dan perubahan rahasia. Nilai rahasia dan isi pesan pelanggan tidak ikut dicatat.</p>
+<h2 id="kebiasaan-aman">Kebiasaan aman</h2>
+<ul><li>Jangan bagikan kunci lewat chat atau email. Jika terlanjur, <strong>ganti kuncinya</strong> di penyedia (BotFather, Meta, Google) lalu pasang yang baru di Rahasia.</li><li>Hapus berkas kunci yang diunduh (misalnya JSON Google) dari komputer setelah dipasang.</li><li>Beri staf peran serendah mungkin dan nonaktifkan akun orang yang sudah tidak bekerja.</li><li>Periksa menu Keamanan secara berkala untuk aktivitas yang tidak Anda kenali.</li></ul>
+</article>
+<footer class="pager"><a href="index.html">← Mulai di sini</a><a href="ai-dan-persona.html">AI dan persona →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

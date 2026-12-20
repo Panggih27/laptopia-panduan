@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konektor Email · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Notifikasi handoff dan janji servis lewat email, memakai Gmail dengan sandi aplikasi.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html" aria-current="page">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Konektor Email</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#prasyarat">Prasyarat</a></li><li><a href="#langkah">Langkah</a></li><li><a href="#yang-dikirim">Yang dikirim</a></li><li><a href="#penyedia-lain">Penyedia lain</a></li><li><a href="#masalah-umum">Masalah umum</a></li></ul></nav>
+<p>Handoff dan janji servis baru dikirim ke satu alamat email admin.</p>
+<h2 id="prasyarat">Prasyarat</h2>
+<ul><li>Akun <strong>Gmail</strong> pengirim (disarankan akun khusus toko, bukan akun pribadi).</li><li><strong>Verifikasi 2 langkah</strong> aktif di akun itu, karena sandi aplikasi hanya tersedia bila verifikasi 2 langkah aktif.</li></ul>
+<h2 id="langkah">Langkah</h2>
+<ol><li>Di akun Google pengirim: <strong>Kelola Akun Google</strong>, <strong>Keamanan</strong>, <strong>Sandi aplikasi</strong>, buat satu (nama bebas, misalnya &quot;Laptopia&quot;). Google menampilkan <strong>16 karakter</strong>.</li><li>Dashboard, <strong>Rahasia</strong>, bagian <strong>Konektor</strong>:</li><li class="sub"><code>SMTP_USER</code>: alamat Gmail pengirim.</li><li class="sub"><code>SMTP_PASSWORD</code>: sandi aplikasi 16 karakter, <strong>ditulis tanpa spasi</strong>.</li><li>Menu <strong>Konektor</strong>, kartu <strong>Email</strong>: isi <strong>alamat email tujuan</strong>, pilih peristiwa (handoff, janji servis), centang <strong>Aktifkan notifikasi email</strong>, <strong>Simpan</strong>.</li><li>Tekan <strong>Kirim email uji</strong> dan periksa kotak masuk (dan folder spam).</li></ol>
+<aside class="callout warn"><p><strong>Penting:</strong> gunakan <strong>sandi aplikasi</strong>, bukan sandi akun Google. Sandi aplikasi bisa dicabut kapan saja tanpa mengganti sandi akun.</p></aside>
+<h2 id="yang-dikirim">Yang dikirim</h2>
+<p>Teks polos berisi kanal, alasan, dan pesan terakhir pelanggan (handoff), atau jadwal, nama, dan nomor HP (janji servis). Subjek diawali &quot;[Laptopia]&quot;.</p>
+<h2 id="penyedia-lain">Penyedia lain</h2>
+<p>Secara bawaan konektor memakai <code>smtp.gmail.com</code> port 465 (TLS langsung). Penyedia SMTP lain yang mendukung TLS langsung di port 465 dan AUTH LOGIN dapat dipakai: minta teknisi mengisi host dan port-nya.</p>
+<h2 id="masalah-umum">Masalah umum</h2>
+<div class="table-wrap"><table><thead><tr><th>Pesan galat</th><th>Arti</th><th>Solusi</th></tr></thead><tbody><tr><td>&quot;Login email ditolak&quot;</td><td>Alamat atau sandi aplikasi salah</td><td>Buat sandi aplikasi baru; tulis tanpa spasi</td></tr><tr><td>&quot;Email belum dikonfigurasi&quot;</td><td><code>SMTP_USER</code> atau <code>SMTP_PASSWORD</code> kosong</td><td>Isi keduanya di Rahasia</td></tr><tr><td>&quot;Alamat email tidak valid&quot;</td><td>Tujuan salah ketik</td><td>Perbaiki alamat tujuan</td></tr><tr><td>&quot;Koneksi ke server email gagal&quot;</td><td>Server tidak bisa menjangkau Gmail</td><td>Periksa koneksi server; coba lagi nanti</td></tr><tr><td>Email masuk ke spam</td><td>Penyaring Gmail</td><td>Tandai &quot;bukan spam&quot; dan tambahkan pengirim ke kontak</td></tr><tr><td>Sandi aplikasi tidak bisa dibuat</td><td>Verifikasi 2 langkah belum aktif</td><td>Aktifkan dulu</td></tr></tbody></table></div>
+</article>
+<footer class="pager"><a href="konektor-drive.html">← Konektor Google Drive</a><a href="instalasi-server.html">Instalasi server (untuk teknisi) →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

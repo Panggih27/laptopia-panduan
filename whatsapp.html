@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Menyambungkan nomor WhatsApp lewat QR, nomor admin untuk handoff, dan masalah umum.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html" aria-current="page">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>WhatsApp</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#prasyarat">Prasyarat</a></li><li><a href="#menautkan-nomor">Menautkan nomor</a></li><li><a href="#nomor-admin-untuk-handoff">Nomor admin untuk handoff</a></li><li><a href="#membalas-manual-dan-mengambil-alih">Membalas manual dan mengambil alih</a></li><li><a href="#sambung-ulang-dan-ganti-nomor">Sambung ulang dan ganti nomor</a></li><li><a href="#masalah-umum">Masalah umum</a></li></ul></nav>
+<p>Bot WhatsApp menjawab <strong>chat pribadi</strong> ke nomor yang Anda tautkan. Pesan dari grup, saluran (newsletter), dan status sengaja diabaikan.</p>
+<h2 id="prasyarat">Prasyarat</h2>
+<ul><li>Satu nomor WhatsApp yang akan dijadikan nomor toko (disarankan nomor khusus, bukan nomor pribadi).</li><li>Ponsel dengan WhatsApp aktif untuk memindai QR.</li><li>Layanan WhatsApp sudah terpasang oleh teknisi dan dashboard bisa dibuka.</li></ul>
+<aside class="callout warn"><p><strong>Penting:</strong> bot ini memakai sambungan &quot;perangkat tertaut&quot; tidak resmi. Jangan mengirim pesan massal atau promosi tak diminta dari nomor ini; nomor bisa diblokir WhatsApp.</p></aside>
+<h2 id="menautkan-nomor">Menautkan nomor</h2>
+<ol><li>Buka menu <strong>WhatsApp</strong> di dashboard. Untuk nomor baru tekan <strong>Tambah nomor WA</strong> dan beri label.</li><li>Selama nomor belum tertaut, tampil <strong>kode QR</strong> pada kartu nomor itu.</li><li>Di ponsel: WhatsApp, <strong>Perangkat tertaut</strong>, <strong>Tautkan perangkat</strong>, lalu pindai QR di layar.</li><li>Tunggu status berubah menjadi <strong>Tersambung</strong>. Setelah itu QR tidak diperlukan lagi, bahkan setelah server dimulai ulang.</li></ol>
+<p>QR kedaluwarsa dalam hitungan detik. Jika habis, tekan <strong>Perbarui status</strong> untuk QR baru. Tiap nomor punya sesi sendiri; satu sesi tidak boleh dipakai bersama oleh beberapa proses bot.</p>
+<h2 id="nomor-admin-untuk-handoff">Nomor admin untuk handoff</h2>
+<p>Saat AI menilai pelanggan perlu dibantu manusia, bot mengirim pesan <strong>&quot;Perlu Handoff ke Admin&quot;</strong> ke nomor admin, berisi alasan dan pesan terakhir pelanggan.</p>
+<ul><li>Nomor admin diatur teknisi di berkas pengaturan layanan WhatsApp (<code>ADMIN_WA_NUMBER</code>).</li><li>Format: awali <code>62</code>, tanpa <code>+</code>, tanpa <code>0</code> di depan, dan tanpa spasi. Contoh: <code>6281234567890</code>.</li><li>Nomor admin harus nomor WhatsApp yang aktif dan <strong>berbeda</strong> dari nomor bot.</li></ul>
+<p>Cara memastikan sudah benar: kirim pesan ke bot yang meminta admin, misalnya &quot;Tolong sambungkan saya ke admin, mau nego harga.&quot; Admin menerima notifikasi dalam beberapa detik.</p>
+<h2 id="membalas-manual-dan-mengambil-alih">Membalas manual dan mengambil alih</h2>
+<p>Jika Anda ingin membalas pelanggan sendiri, buka <strong>Takeover Owner</strong>, pilih percakapannya, lalu tekan <strong>Take Over</strong>. Bot diam untuk pelanggan itu selama 48 jam. Lihat <a href="takeover-dan-handoff.html">Takeover dan handoff</a>.</p>
+<aside class="callout info"><p><strong>Catatan:</strong> balasan yang Anda ketik langsung di aplikasi WhatsApp tidak selalu terdeteksi bot. Untuk memastikan bot diam, tekan <strong>Take Over</strong> di dashboard.</p></aside>
+<h2 id="sambung-ulang-dan-ganti-nomor">Sambung ulang dan ganti nomor</h2>
+<ul><li><strong>Sambung ulang:</strong> tombol di kartu nomor, dipakai bila status &quot;Terputus&quot;. Biasanya tanpa QR.</li><li><strong>Ganti nomor</strong> dan <strong>Hapus nomor:</strong> hanya Owner. Ganti nomor melepas nomor lama dan meminta QR baru; Hapus nomor melepas nomor itu dari dashboard.</li></ul>
+<h2 id="masalah-umum">Masalah umum</h2>
+<div class="table-wrap"><table><thead><tr><th>Gejala</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td>QR muncul terus</td><td>Sesi terlepas dari ponsel</td><td>Pindai QR lagi; pastikan ponsel online</td></tr><tr><td>Status &quot;Terputus&quot;</td><td>Koneksi putus atau perangkat dilepas</td><td>Tekan Sambung ulang; jika gagal, tautkan ulang lewat QR</td></tr><tr><td>Bot tidak membalas satu pelanggan</td><td>Percakapan sedang diambil alih</td><td>Buka Takeover Owner dan tekan Resume Bot</td></tr><tr><td>Pesan dari grup tidak dijawab</td><td>Memang diabaikan</td><td>Tidak ada yang perlu diperbaiki</td></tr><tr><td>Admin tidak menerima notifikasi handoff</td><td>Nomor admin salah atau tidak terdaftar di WhatsApp</td><td>Periksa format <code>62...</code>; teknisi dapat melihat pesan &quot;tidak terdaftar&quot; di log</td></tr></tbody></table></div>
+<p>Lihat juga <a href="troubleshooting.html">Troubleshooting</a>.</p>
+</article>
+<footer class="pager"><a href="ai-dan-persona.html">← AI dan persona</a><a href="telegram.html">Telegram →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

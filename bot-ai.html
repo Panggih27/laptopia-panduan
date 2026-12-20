@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot AI · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Membuat bot sendiri, memilih bot aktif per platform, dan memberi kemampuan toko.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html" aria-current="page">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Bot AI</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#bot-bawaan">Bot bawaan</a></li><li><a href="#membuat-bot-sendiri">Membuat bot sendiri</a></li><li><a href="#bot-aktif-per-platform">Bot aktif per platform</a></li><li><a href="#kemampuan-toko-per-bot">Kemampuan toko per bot</a></li><li><a href="#menghapus-bot">Menghapus bot</a></li><li><a href="#masalah-umum">Masalah umum</a></li></ul></nav>
+<p>Menu <strong>Bot AI</strong> mengatur siapa yang menjawab di tiap platform. Anda bisa memakai bot bawaan, membuat bot sendiri, atau mengaktifkan beberapa bot sekaligus.</p>
+<h2 id="bot-bawaan">Bot bawaan</h2>
+<p>Sales (Kayla), Satpam, dan Umum selalu ada. Anda boleh mengubah prompt-nya (<strong>Ubah</strong>) atau menonaktifkannya (<strong>Hapus</strong>, bisa dipulihkan dengan <strong>Pulihkan</strong>). Minimal satu bot bawaan harus tetap aktif.</p>
+<h2 id="membuat-bot-sendiri">Membuat bot sendiri</h2>
+<ol><li>Tekan <strong>Buat bot baru</strong>.</li><li>Isi:</li><li class="sub"><strong>Nama</strong> (2 sampai 40 karakter, unik).</li><li class="sub"><strong>Karakter</strong>: siapa bot ini, gaya bahasanya, dan tugasnya.</li><li class="sub"><strong>Perintah</strong> (opsional): apa yang harus dilakukan.</li><li class="sub"><strong>Aturan</strong> (opsional): apa yang tidak boleh dilakukan.</li><li class="sub"><strong>Topik</strong> (opsional): kata kunci pemilih bot, dipisah koma. Dipakai saat satu platform mengaktifkan beberapa bot.</li><li>Centang <strong>Kemampuan toko</strong> yang diizinkan (lihat di bawah).</li><li>Simpan. Bot baru <strong>belum menjawab siapa pun</strong> sampai dipilih sebagai bot aktif.</li></ol>
+<aside class="callout tip"><p><strong>Tips:</strong> tulis karakter dengan kalimat pendek dan jelas, misalnya &quot;Kamu Rina, kasir ramah toko laptop. Jawab singkat dan sebut Kak. Jangan menjanjikan diskon.&quot;</p></aside>
+<h2 id="bot-aktif-per-platform">Bot aktif per platform</h2>
+<p>Di bagian <strong>Bot aktif per platform</strong>, tiap platform (WhatsApp, Telegram, Instagram DM, Facebook Messenger, Live chat website) punya daftar centang berisi bot buatan dan bot bawaan.</p>
+<ul><li><strong>Satu bot dicentang:</strong> bot itu menjawab semua percakapan di platform itu.</li><li><strong>Beberapa bot dicentang:</strong> bot dipilih per pesan. Kata kunci <strong>Topik</strong> bot buatan dicocokkan lebih dulu, lalu aturan kata kunci bawaan untuk Sales dan Satpam. Pesan yang tidak cocok dijawab <strong>bot pertama dalam daftar</strong>. Percakapan yang sedang berjalan tetap di bot yang sama.</li><li>Minimal satu bot harus tercentang. Jika semua bawaan tercentang, perilakunya sama seperti pengaturan awal.</li></ul>
+<aside class="callout info"><p><strong>Catatan:</strong> perubahan berlaku untuk pesan berikutnya, tanpa restart.</p></aside>
+<h2 id="kemampuan-toko-per-bot">Kemampuan toko per bot</h2>
+<p>Kayla (Sales) bawaan selalu boleh memakai semuanya. Untuk bot buatan, centang sesuai kebutuhan:</p>
+<div class="table-wrap"><table><thead><tr><th>Kotak centang</th><th>Memberi bot kemampuan</th><th>Butuh</th></tr></thead><tbody><tr><td>Boleh membaca katalog</td><td>Menjawab harga dan spesifikasi dari spreadsheet</td><td><a href="toko.html">Toko</a></td></tr><tr><td>Boleh cek ongkir</td><td>Menghitung ongkir lewat RajaOngkir</td><td><a href="toko.html">Toko</a></td></tr><tr><td>Boleh cek status pembayaran</td><td>Menjawab status nomor pembayaran</td><td><a href="konektor-pembayaran.html">Konektor Pembayaran</a></td></tr><tr><td>Boleh membuat janji servis</td><td>Dialog janji lewat Google Calendar</td><td><a href="konektor-kalender.html">Konektor Calendar</a></td></tr><tr><td>Boleh memakai dokumen Drive</td><td>Menambah dokumen Drive ke pengetahuan</td><td><a href="konektor-drive.html">Konektor Drive</a></td></tr></tbody></table></div>
+<h2 id="menghapus-bot">Menghapus bot</h2>
+<p>Bot yang masih dipasang di suatu platform tidak bisa dihapus: lepaskan dulu dari centang platform. Penghapusan meminta Anda mengetik nama bot sebagai konfirmasi dan tidak bisa dibatalkan.</p>
+<h2 id="masalah-umum">Masalah umum</h2>
+<div class="table-wrap"><table><thead><tr><th>Gejala</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td>Bot baru tidak menjawab</td><td>Belum dicentang di platform</td><td>Centang di &quot;Bot aktif per platform&quot;</td></tr><tr><td>&quot;Minimal satu bot harus aktif&quot;</td><td>Semua kotak platform dikosongkan</td><td>Centang minimal satu</td></tr><tr><td>Bot salah dipilih saat beberapa aktif</td><td>Kata kunci Topik kurang tepat</td><td>Tambah kata kunci spesifik, urutkan bot utama di posisi pertama</td></tr><tr><td>Bot menolak menghitung ongkir</td><td>Kotak kemampuan belum dicentang atau Toko belum diatur</td><td>Centang dan lengkapi menu Toko</td></tr></tbody></table></div>
+</article>
+<footer class="pager"><a href="takeover-dan-handoff.html">← Takeover dan handoff</a><a href="toko.html">Toko: katalog dan ongkir →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

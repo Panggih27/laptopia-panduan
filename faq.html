@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pertanyaan umum · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Jawaban singkat untuk pertanyaan yang sering muncul.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html" aria-current="page">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Pertanyaan umum</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#umum">Umum</a></li><li><a href="#kanal">Kanal</a></li><li><a href="#bot-dan-toko">Bot dan toko</a></li><li><a href="#konektor-dan-keamanan">Konektor dan keamanan</a></li><li><a href="#komersial-dan-pemasangan">Komersial dan pemasangan</a></li></ul></nav>
+<h2 id="umum">Umum</h2>
+<p><strong>Apakah bot bisa menjawab semua pertanyaan?</strong> Bot menjawab dari prompt, katalog, dan dokumen yang Anda sediakan. Yang tidak ada di sana akan diarahkan ke admin, bukan dikarang.</p>
+<p><strong>Bagaimana agar bot tidak menjawab satu pelanggan?</strong> Ambil alih percakapan itu di <strong>Takeover Owner</strong>. Bot diam 48 jam, atau sampai Anda menekan Resume Bot.</p>
+<p><strong>Apakah pelanggan tahu mereka bicara dengan AI?</strong> Itu tergantung prompt Anda. Sebaiknya prompt menyatakan bahwa ini asisten otomatis, dan platform seperti Meta mensyaratkan keterbukaan semacam itu.</p>
+<p><strong>Berapa biaya pemakaian AI?</strong> Mengikuti penyedia AI yang Anda pilih. Pantau pemakaian di dashboard penyedia itu.</p>
+<h2 id="kanal">Kanal</h2>
+<p><strong>Bisakah satu nomor WhatsApp dipakai bot dan saya sekaligus?</strong> Bisa dibaca di ponsel, tetapi sebaiknya pakai nomor khusus. Untuk membalas sendiri, gunakan Takeover supaya bot tidak menimpa balasan Anda.</p>
+<p><strong>Mengapa Instagram tidak membalas pelanggan biasa?</strong> Aplikasi Meta berstatus Development hanya melayani akun berperan. Selesaikan App Review untuk umum: <a href="meta.html">Instagram dan Messenger</a>.</p>
+<p><strong>Bisakah menambah kanal lain?</strong> Kanal yang tersedia: WhatsApp, Telegram, Instagram, Messenger, dan live chat.</p>
+<h2 id="bot-dan-toko">Bot dan toko</h2>
+<p><strong>Apakah satu platform bisa memakai lebih dari satu bot?</strong> Bisa: centang beberapa bot di Bot aktif per platform; bot dipilih per topik. Lihat <a href="bot-ai.html">Bot AI</a>.</p>
+<p><strong>Apakah katalog harus public?</strong> Katalog dibaca lewat tautan &quot;siapa saja dengan link&quot;, jadi spreadsheet katalog sebaiknya hanya memuat data yang boleh dilihat publik.</p>
+<p><strong>Mengapa bot tidak menyebut stok?</strong> Katalog tidak memuat stok; bot selalu meminta konfirmasi ketersediaan ke admin.</p>
+<h2 id="konektor-dan-keamanan">Konektor dan keamanan</h2>
+<p><strong>Apakah bot punya akses ke seluruh akun Google saya?</strong> Tidak. Akun layanan hanya mengakses spreadsheet, kalender, dan folder yang Anda bagikan kepadanya.</p>
+<p><strong>Bagaimana mencabut akses Google?</strong> Hapus kunci di Google Cloud, atau cabut pembagian spreadsheet, kalender, dan folder. Konektor berhenti bekerja tanpa mengganggu balasan bot.</p>
+<p><strong>Apa yang terjadi jika konektor mati?</strong> Bot tetap menjawab. Fitur yang bergantung pada konektor (catat lead, janji servis, status pembayaran) tidak berjalan sampai pulih.</p>
+<p><strong>Di mana saya melihat siapa yang mengubah pengaturan?</strong> Menu <strong>Keamanan</strong>, jejak audit.</p>
+<h2 id="komersial-dan-pemasangan">Komersial dan pemasangan</h2>
+<p><strong>Bisakah satu pemasangan melayani beberapa toko?</strong> Rancangan saat ini satu pemasangan untuk satu toko. Toko lain memakai pemasangan terpisah dengan akunnya sendiri.</p>
+<p><strong>Siapa yang memegang kunci?</strong> Pemilik toko. Teknisi cukup menerima akses Admin sementara bila perlu, tanpa melihat nilai kunci.</p>
+</article>
+<footer class="pager"><a href="privasi.html">← Privasi dan data</a><span></span></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

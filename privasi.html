@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privasi dan data · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Data apa yang diproses, ke mana mengalir, berapa lama disimpan, dan cara menghapusnya.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html" aria-current="page">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Privasi dan data</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#data-yang-diproses">Data yang diproses</a></li><li><a href="#pihak-ketiga-yang-menerima-data">Pihak ketiga yang menerima data</a></li><li><a href="#hal-yang-sengaja-tidak-dilakukan">Hal yang sengaja tidak dilakukan</a></li><li><a href="#permintaan-penghapusan-data">Permintaan penghapusan data</a></li><li><a href="#kebijakan-privasi-toko">Kebijakan privasi toko</a></li><li><a href="#keamanan-data">Keamanan data</a></li></ul></nav>
+<p>Panduan ini membantu Anda menjawab pertanyaan pelanggan dan platform tentang data. Ini bukan nasihat hukum: sesuaikan kebijakan privasi toko dengan penasihat Anda.</p>
+<h2 id="data-yang-diproses">Data yang diproses</h2>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Dari</th><th>Disimpan di</th><th>Berapa lama</th></tr></thead><tbody><tr><td>Riwayat percakapan (maksimal 20 pesan terakhir per percakapan)</td><td>Semua kanal</td><td>Server toko</td><td>Pesan lebih dari <strong>30 hari</strong> dihapus otomatis</td></tr><tr><td>Status percakapan dan takeover</td><td>Semua kanal</td><td>Server toko</td><td>Sampai percakapan dihapus</td></tr><tr><td>Pengenal pengirim (nomor atau ID platform)</td><td>Semua kanal</td><td>Server toko</td><td>Sama dengan riwayat</td></tr><tr><td>Catatan lead (kanal, jenis, 4 digit akhir kontak, alasan, pesan terakhir)</td><td>Konektor Sheets</td><td>Spreadsheet Google toko</td><td>Sampai Anda menghapus barisnya</td></tr><tr><td>Janji servis (nama, nomor HP, jadwal)</td><td>Konektor Calendar</td><td>Kalender Google toko</td><td>Sampai Anda menghapus acaranya</td></tr><tr><td>Notifikasi admin</td><td>Konektor Telegram, email, WhatsApp</td><td>Aplikasi tujuan</td><td>Mengikuti aplikasi itu</td></tr><tr><td>Status pembayaran (dibaca saja)</td><td>Konektor Pembayaran</td><td>Tidak disimpan di bot</td><td>Tidak disimpan</td></tr></tbody></table></div>
+<h2 id="pihak-ketiga-yang-menerima-data">Pihak ketiga yang menerima data</h2>
+<ul><li><strong>Penyedia AI</strong> menerima isi percakapan dan prompt agar bisa menjawab.</li><li><strong>Meta, WhatsApp, Telegram</strong> adalah platform tempat pelanggan berkirim pesan.</li><li><strong>Google</strong> menerima catatan lead dan janji (Sheets, Calendar), dan menyimpan dokumen Drive yang Anda buat.</li><li><strong>RajaOngkir</strong> menerima kota tujuan untuk menghitung ongkir.</li></ul>
+<p>Cantumkan pihak-pihak yang Anda aktifkan di kebijakan privasi toko.</p>
+<h2 id="hal-yang-sengaja-tidak-dilakukan">Hal yang sengaja tidak dilakukan</h2>
+<ul><li>Nomor atau ID lengkap pelanggan <strong>tidak</strong> dicatat ke spreadsheet; hanya empat digit akhir.</li><li>Kunci, token, dan sandi tidak muncul di layar, log, atau jejak audit.</li><li>Data pelanggan tidak dikirim ke layanan yang tidak Anda aktifkan.</li></ul>
+<h2 id="permintaan-penghapusan-data">Permintaan penghapusan data</h2>
+<p>Saat pelanggan meminta datanya dihapus:</p>
+<ol><li>Verifikasi bahwa peminta adalah pemilik percakapan (balas lewat platform yang sama).</li><li><strong>Hapus riwayat</strong> percakapannya di server (dikerjakan teknisi; riwayat juga terhapus otomatis setelah 30 hari).</li><li><strong>Hapus baris</strong> pelanggan itu di spreadsheet leads.</li><li><strong>Hapus acara</strong> janji servisnya di kalender.</li><li>Konfirmasikan ke pelanggan dalam batas waktu yang Anda janjikan (contoh kebijakan: 14 hari).</li></ol>
+<h2 id="kebijakan-privasi-toko">Kebijakan privasi toko</h2>
+<p>Halaman kebijakan privasi dan penghapusan data publik diperlukan untuk <strong>Meta App Review</strong> dan sebaiknya ada untuk semua kanal. Isinya minimal: data yang diproses, tujuan, pihak ketiga, retensi, cara meminta penghapusan, dan kontak. Perbarui halaman itu setiap kali Anda mengaktifkan konektor baru yang menyimpan data pelanggan (Sheets, Calendar).</p>
+<aside class="callout warn"><p><strong>Penting:</strong> aktifkan konektor Sheets dan Calendar <strong>setelah</strong> kebijakan privasi diperbarui, bukan sebelumnya.</p></aside>
+<h2 id="keamanan-data">Keamanan data</h2>
+<ul><li>Setiap bot berjalan di akun sistem terpisah; kunci aplikasi luar hanya dipegang layanan konektor.</li><li>Semua perubahan kunci meminta kata sandi akun dan tercatat di audit.</li><li>Batasi akses spreadsheet dan kalender hanya untuk staf yang perlu.</li></ul>
+</article>
+<footer class="pager"><a href="troubleshooting.html">← Troubleshooting</a><a href="faq.html">Pertanyaan umum →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

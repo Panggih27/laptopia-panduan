@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konektor: gambaran umum · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Apa itu konektor, cara kerjanya, dan urutan mengaktifkannya.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html" aria-current="page">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Konektor: gambaran umum</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#cara-kerja">Cara kerja</a></li><li><a href="#aturan-umum">Aturan umum</a></li><li><a href="#urutan-yang-disarankan">Urutan yang disarankan</a></li><li><a href="#status-layanan-konektor">Status layanan konektor</a></li></ul></nav>
+<p><strong>Konektor</strong> menghubungkan bot ke aplikasi di luar: Telegram, Google Sheets, Google Calendar, Google Drive, email, dan sistem pembayaran. Menunya ada di dashboard: <strong>Konektor</strong>.</p>
+<h2 id="cara-kerja">Cara kerja</h2>
+<p>Semua kunci aplikasi luar dipegang <strong>satu layanan khusus</strong> (layanan konektor) dengan akun sistem sendiri. Bot tidak pernah memegang kunci Google, email, atau pembayaran; mereka hanya meminta layanan konektor bekerja. Akibatnya, jika satu bot bocor, kunci aplikasi luar tetap aman.</p>
+<div class="table-wrap"><table><thead><tr><th>Konektor</th><th>Kegunaan</th><th>Halaman</th></tr></thead><tbody><tr><td>Telegram</td><td>Notifikasi handoff dan janji servis ke chat Anda</td><td><a href="konektor-telegram.html">Telegram</a></td></tr><tr><td>Google Sheets</td><td>Mencatat calon pembeli dan janji</td><td><a href="konektor-sheets.html">Sheets</a></td></tr><tr><td>Pembayaran</td><td>Status pembayaran dari Payment Core</td><td><a href="konektor-pembayaran.html">Pembayaran</a></td></tr><tr><td>Google Calendar</td><td>Janji servis oleh pelanggan</td><td><a href="konektor-kalender.html">Calendar</a></td></tr><tr><td>Google Drive</td><td>Dokumen sebagai pengetahuan bot</td><td><a href="konektor-drive.html">Drive</a></td></tr><tr><td>Email</td><td>Notifikasi admin lewat email</td><td><a href="konektor-email.html">Email</a></td></tr></tbody></table></div>
+<h2 id="aturan-umum">Aturan umum</h2>
+<ul><li>Kunci dipasang di <strong>Rahasia</strong>, bagian <strong>Konektor</strong>. Pengaturan lain (ID, jam kerja, centang) di menu <strong>Konektor</strong>.</li><li>Setiap konektor <strong>mati sampai Anda mengaktifkannya</strong>, dan tiap kartu punya tombol <strong>Tes</strong>.</li><li>Kegagalan konektor <strong>tidak pernah menggagalkan balasan ke pelanggan</strong>. Bot tetap menjawab; konektor hanya mencatat galatnya.</li><li>Status tiap konektor (terpasang atau belum, hasil terakhir) tampil di kartunya.</li></ul>
+<h2 id="urutan-yang-disarankan">Urutan yang disarankan</h2>
+<ol><li><a href="konektor-telegram.html">Telegram</a>: tanpa akun Google, paling cepat dicoba.</li><li><a href="google-cloud.html">Akun layanan Google</a>: dibuat sekali untuk Sheets, Calendar, dan Drive.</li><li><a href="konektor-sheets.html">Google Sheets</a>, lalu <a href="konektor-kalender.html">Calendar</a>, lalu <a href="konektor-drive.html">Drive</a>.</li><li><a href="konektor-email.html">Email</a> dan <a href="konektor-pembayaran.html">Pembayaran</a> sesuai kebutuhan.</li></ol>
+<aside class="callout warn"><p><strong>Penting:</strong> konektor Google Sheets dan Calendar menyimpan data pelanggan di akun Google Anda. Perbarui <strong>kebijakan privasi</strong> toko sebelum mengaktifkannya untuk pelanggan: lihat <a href="privasi.html">Privasi dan data</a>.</p></aside>
+<h2 id="status-layanan-konektor">Status layanan konektor</h2>
+<p>Jika semua kartu menampilkan &quot;Layanan konektor tidak terjangkau&quot;, layanan itu mati atau token dashboard belum terpasang. Hubungi teknisi; lihat <a href="troubleshooting.html">Troubleshooting</a>.</p>
+</article>
+<footer class="pager"><a href="toko.html">← Toko: katalog dan ongkir</a><a href="google-cloud.html">Akun layanan Google →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

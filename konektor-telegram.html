@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konektor Telegram · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Menerima notifikasi handoff dan janji servis di chat Telegram Anda.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html" aria-current="page">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Konektor Telegram</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#prasyarat">Prasyarat</a></li><li><a href="#langkah">Langkah</a></li><li><a href="#yang-dikirim">Yang dikirim</a></li><li><a href="#masalah-umum">Masalah umum</a></li></ul></nav>
+<p>Notifikasi masuk ke chat Telegram pribadi atau grup Anda setiap kali pelanggan perlu dibantu admin atau ada janji servis baru.</p>
+<h2 id="prasyarat">Prasyarat</h2>
+<ul><li>Token bot Telegram dari <strong>@BotFather</strong>. Boleh bot yang sama dengan bot pelanggan, atau bot khusus notifikasi.</li><li>Anda sudah pernah <strong>mengirim pesan ke bot itu</strong> dari akun Anda. Telegram tidak membolehkan bot memulai chat lebih dulu.</li></ul>
+<h2 id="langkah">Langkah</h2>
+<ol><li><strong>Rahasia</strong>, bagian <strong>Konektor</strong>, baris <code>TELEGRAM_BOT_TOKEN</code>: pasang token. Sistem menguji token dan menampilkan nama bot.</li><li>Cari <strong>ID chat</strong> Anda. Untuk chat pribadi: kirim <code>/start</code> ke <strong>@userinfobot</strong>, angka di baris <code>Id</code> adalah ID Anda (angka positif). Untuk grup: tambahkan bot ke grup dulu; ID grup berupa angka negatif.</li><li>Menu <strong>Konektor</strong>, kartu <strong>Telegram</strong>: centang <strong>Aktifkan notifikasi Telegram</strong>, isi <strong>ID chat</strong>, pilih peristiwa, <strong>Simpan</strong>.</li><li>Tekan <strong>Kirim pesan uji</strong>. Pesan &quot;Tes konektor Laptopia&quot; muncul di Telegram.</li></ol>
+<h2 id="yang-dikirim">Yang dikirim</h2>
+<ul><li><strong>Handoff:</strong> kanal, label pelanggan (sebagian ID), alasan, dan pesan terakhir pelanggan.</li><li><strong>Janji servis baru:</strong> jadwal, nama, nomor HP, dan kanal (lengkap, karena ini kanal admin yang privat).</li></ul>
+<p>Pesan dari bot Telegram toko sendiri tidak dikirim ulang oleh konektor, supaya tidak dobel.</p>
+<h2 id="masalah-umum">Masalah umum</h2>
+<div class="table-wrap"><table><thead><tr><th>Pesan galat</th><th>Arti</th><th>Solusi</th></tr></thead><tbody><tr><td><code>chat not found</code></td><td>ID salah, atau Anda belum pernah chat dengan bot</td><td>Kirim pesan ke bot lebih dulu; periksa ID</td></tr><tr><td><code>Forbidden: the bot can't send messages to the bot</code></td><td>ID yang diisi adalah ID sebuah bot (misalnya bot ini sendiri)</td><td>Pakai ID akun pribadi Anda dari @userinfobot</td></tr><tr><td><code>Forbidden: bot was blocked by the user</code></td><td>Anda memblokir bot</td><td>Buka blokir lalu kirim <code>/start</code></td></tr><tr><td>&quot;Token bot Telegram belum dipasang&quot;</td><td>Kunci belum diisi</td><td>Pasang di Rahasia, bagian Konektor</td></tr><tr><td>Kartu menampilkan &quot;Layanan konektor tidak terjangkau&quot;</td><td>Layanan konektor mati</td><td>Hubungi teknisi</td></tr></tbody></table></div>
+</article>
+<footer class="pager"><a href="google-cloud.html">← Akun layanan Google</a><a href="konektor-sheets.html">Konektor Google Sheets →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konektor Google Calendar · Panduan Laptopia Digital Guard</title>
+<meta name="description" content="Pelanggan membuat janji servis lewat chat dan masuk ke kalender toko.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html" aria-current="page">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li></ul></div></nav>
+<main id="isi"><article><h1>Konektor Google Calendar</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#alur-percakapan">Alur percakapan</a></li><li><a href="#prasyarat">Prasyarat</a></li><li><a href="#langkah">Langkah</a></li><li><a href="#data-yang-disimpan">Data yang disimpan</a></li><li><a href="#masalah-umum">Masalah umum</a></li></ul></nav>
+<p>Pelanggan yang menulis &quot;mau servis&quot; atau &quot;buat janji servis&quot; ditawari slot kosong, memilih satu, lalu mengirim nama dan nomor HP. Janji langsung masuk ke Google Calendar Anda.</p>
+<h2 id="alur-percakapan">Alur percakapan</h2>
+<ol><li>Pelanggan: &quot;Mau servis laptop saya besok.&quot;</li><li>Bot menawarkan hingga 5 slot kosong terdekat, bernomor.</li><li>Pelanggan membalas nomor, misalnya <code>2</code>.</li><li>Bot meminta nama dan nomor HP, misalnya <code>Budi 081234567890</code>.</li><li>Bot membuat acara dan membalas konfirmasi. Admin diberi tahu (Telegram dan email bila aktif), dan satu baris dicatat di Sheets bila aktif.</li></ol>
+<p>&quot;Batal&quot; membatalkan dialog. Dialog kedaluwarsa dalam 15 menit. Satu percakapan dibatasi <strong>2 janji per hari</strong>. Slot diperiksa ulang ke Google tepat sebelum janji dibuat; jika baru saja terisi, bot menawarkan pilihan baru.</p>
+<aside class="callout info"><p><strong>Catatan:</strong> pertanyaan seperti &quot;garansi servis berapa lama?&quot; tidak memicu dialog janji.</p></aside>
+<h2 id="prasyarat">Prasyarat</h2>
+<p><a href="google-cloud.html">Akun layanan Google</a> dengan <strong>Google Calendar API</strong> aktif dan kunci terpasang.</p>
+<h2 id="langkah">Langkah</h2>
+<ol><li>Buat kalender khusus servis di Google Calendar (disarankan terpisah dari kalender pribadi).</li><li><strong>Pengaturan kalender</strong>, <strong>Bagikan dengan orang tertentu</strong>: tambahkan email akun layanan dengan izin <strong>Buat perubahan pada acara</strong>.</li><li>Di bagian <strong>Integrasikan kalender</strong>, salin <strong>ID kalender</strong> (berbentuk alamat email).</li><li>Menu <strong>Konektor</strong>, kartu <strong>Google Calendar</strong>:</li><li class="sub">Tempel ID kalender.</li><li class="sub">Atur <strong>jam kerja</strong> (bawaan 09:00 sampai 17:00 WIB), <strong>hari kerja</strong> (bawaan Senin sampai Sabtu), <strong>durasi slot</strong> (bawaan 60 menit), dan <strong>rentang</strong> hari ke depan (bawaan 7).</li><li class="sub">Centang <strong>Aktifkan janji servis</strong>, <strong>Simpan</strong>.</li><li><strong>Tes akses</strong>: tampil nama kalender, zona waktu, jumlah slot kosong, dan slot terdekat.</li></ol>
+<p>Slot yang bentrok dengan acara lain di kalender itu tidak ditawarkan, dan slot yang kurang dari satu jam dari sekarang juga tidak.</p>
+<h2 id="data-yang-disimpan">Data yang disimpan</h2>
+<p>Acara kalender berisi nama dan nomor HP lengkap yang diberikan pelanggan, kanal, dan penanda &quot;dibuat otomatis oleh bot&quot;. Baris Sheets hanya memuat empat digit akhir nomor.</p>
+<aside class="callout warn"><p><strong>Penting:</strong> pelanggan tidak menerima undangan kalender, karena akun layanan tidak dapat mengundang tamu. Admin menghubungi pelanggan lewat nomor HP untuk konfirmasi.</p></aside>
+<h2 id="masalah-umum">Masalah umum</h2>
+<div class="table-wrap"><table><thead><tr><th>Gejala</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td>Tes: HTTP 403</td><td>Kalender belum dibagikan, izin kurang, atau API belum aktif</td><td>Bagikan dengan izin &quot;Buat perubahan pada acara&quot;; aktifkan Calendar API</td></tr><tr><td>Tes: HTTP 404</td><td>ID kalender salah</td><td>Salin ulang dari Integrasikan kalender</td></tr><tr><td>&quot;Kalender tidak bisa dibaca&quot;</td><td>Izin tidak cukup</td><td>Naikkan izin akun layanan</td></tr><tr><td>Bot tidak menawarkan slot</td><td>Hari atau jam kerja tidak cocok, atau jadwal penuh</td><td>Periksa jam kerja, hari, dan rentang</td></tr><tr><td>Bot tidak memulai dialog</td><td>Konektor mati atau bot tanpa kemampuan</td><td>Aktifkan kartu; centang &quot;Boleh membuat janji servis&quot; untuk bot buatan</td></tr><tr><td>Janji muncul di jam yang salah</td><td>Zona waktu</td><td>Semua jam dihitung WIB; acara memakai Asia/Jakarta</td></tr></tbody></table></div>
+</article>
+<footer class="pager"><a href="konektor-pembayaran.html">← Konektor Pembayaran</a><a href="konektor-drive.html">Konektor Google Drive →</a></footer>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

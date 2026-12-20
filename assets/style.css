@@ -30,3 +30,4 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0}.cards a{display:block;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}.cards a:hover{border-color:var(--brand)}
 @media (max-width:860px){.shell{grid-template-columns:1fr;padding:12px}.side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:10px}article{padding:20px 18px}}
 @media print{.top,.side,.pager{display:none}.shell{display:block}article{border:0;padding:0}}
+.build{margin:6px 4px 24px;font-size:13px;color:var(--muted);text-align:center}

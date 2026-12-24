@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pemakaian AI dan batas · Panduan Laptopia Digital Guard</title>
+<title>Pemakaian AI dan batas · Panduan Fl⚡️sh Respon</title>
 <meta name="description" content="Membaca menu Pemakaian AI, arti angka perkiraan token, dan mengatur batas harian dan bulanan dengan peringatan Telegram.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0b0f'/%3E%3Cpath d='M37 7 13 37h15l-4 20 27-32H36z' fill='%23ffc928'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke isi</a>
-<header class="top"><a class="brand" href="index.html">Panduan Laptopia Digital Guard</a>
+<header class="top"><a class="brand" href="index.html" aria-label="Panduan Flash Respon">Panduan Fl⚡️sh Respon</a>
 <div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
 <div class="shell">
 <nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="pasang-di-website.html">Memasang chat di banyak website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="pemantauan.html">Pemantauan dan peringatan</a></li><li><a href="pemakaian-ai.html" aria-current="page">Pemakaian AI dan batas</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li><li><a href="verifikasi.html">Status verifikasi panduan</a></li></ul></div></nav>
@@ -31,7 +32,7 @@
 <h2 id="menghemat-token">Menghemat token</h2>
 <p>Setiap panggilan AI mengirim <strong>seluruh prompt persona</strong> ditambah katalog produk, jadi prompt yang panjang dibayar di setiap pesan pelanggan. Di menu <strong>Pemakaian AI</strong>, angka <strong>Rata-rata token masuk per panggilan</strong> menunjukkan ukuran konteks rata-rata. Jika angkanya ribuan sedangkan balasan hanya puluhan token, hampir seluruh biaya ada di prompt.</p>
 <p>Cara menurunkannya, dari yang paling berpengaruh:</p>
-<ol><li><strong>Ringkas prompt persona</strong> di menu <strong>AI &amp; Persona</strong>. Contoh percakapan dan daftar tips biasanya paling panjang. Cukup simpan contoh yang mewakili pola berbeda (harga, stok, nego, komplain, B2B, urgent), tidak perlu satu contoh per keluhan.</li><li><strong>Pindahkan catatan untuk admin keluar dari prompt.</strong> Tulis di antara <code>&lt;!--</code> dan <code>--&gt;</code>; bagian itu tidak dikirim ke AI.</li><li><strong>Gabungkan aturan yang diulang.</strong> Satu aturan cukup ditulis sekali (misalnya nomor admin dan jam operasional).</li><li><strong>Biarkan katalog ringkas.</strong> Isi kolom spesifikasi di spreadsheet secukupnya.</li></ol>
+<ol><li><strong>Ringkas persona (prompt)</strong> di menu <strong>Bot AI</strong>, tombol <strong>Ubah persona</strong>. Contoh percakapan dan daftar tips biasanya paling panjang. Cukup simpan contoh yang mewakili pola berbeda (harga, stok, nego, komplain, B2B, urgent), tidak perlu satu contoh per keluhan.</li><li><strong>Pindahkan catatan untuk admin keluar dari prompt.</strong> Tulis di antara <code>&lt;!--</code> dan <code>--&gt;</code>; bagian itu tidak dikirim ke AI.</li><li><strong>Gabungkan aturan yang diulang.</strong> Satu aturan cukup ditulis sekali (misalnya nomor admin dan jam operasional).</li><li><strong>Biarkan katalog ringkas.</strong> Isi kolom spesifikasi di spreadsheet secukupnya.</li></ol>
 <p>Setelah mengubah prompt, uji dengan beberapa pertanyaan nyata (harga, stok, nego, komplain) dan pastikan tanda handoff tetap muncul pada kasus yang butuh admin. Lalu bandingkan rata-rata token masuk beberapa hari kemudian.</p>
 <aside class="callout info"><p><strong>Catatan teknisi:</strong> bila memakai Anthropic, prompt persona dikirim sebagai blok yang boleh di-cache sehingga pembacaan ulang jauh lebih murah. Provider lain memakai harga standar, kecuali penyedianya menerapkan cache otomatis.</p></aside>
 <h2 id="penyebab-pemakaian-melonjak">Penyebab pemakaian melonjak</h2>
@@ -40,12 +41,13 @@
 <p>Angka disimpan per layanan di berkas <code>ai-usage.json</code> di folder tiap layanan dan dibaca dashboard lewat token kontrol internal. Data disimpan 62 hari. Batas ada di <code>data/ai-budget.json</code> milik dashboard. Setelah memperbarui <code>monitor.cjs</code>, jalankan ulang <code>install-monitor.sh</code> agar pemeriksaan batas aktif.</p>
 </article>
 <footer class="pager"><a href="pemantauan.html">← Pemantauan dan peringatan</a><a href="privasi.html">Privasi dan data →</a></footer>
-<p class="build">Panduan dibangun 2026-12-20 14:49 UTC</p>
+<p class="build">Panduan dibangun 2026-12-24 02:48 UTC</p>
 </main>
 </div>
 <script src="assets/search.js" defer></script>
 <script src="https://kayla.laptopia.my.id/chat/widget.js" async
         data-title="CS 24 Jam"
+        data-color="#4a55d9"
         data-greeting="Ada yang bisa dibantu?!"></script>
 </body>
 </html>

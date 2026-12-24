@@ -42,7 +42,7 @@
 <p>Pemeriksa hanya membuka alamat yang sudah Anda daftarkan, dan tidak membuka alamat jaringan internal.</p>
 <h2 id="bila-website-memakai-content-security-policy-csp">Bila website memakai Content Security Policy (CSP)</h2>
 <p>Sebagian website (terutama toko besar) membatasi sumber script lewat header CSP, sehingga widget diblokir. Tanda: tombol chat tidak muncul dan konsol browser berisi &quot;Refused to load the script&quot; atau &quot;violates Content Security Policy&quot;. Minta pengelola website menambahkan host server chat Anda (contoh <code>dashboard.tokoanda.com</code>) pada:</p>
-<ul><li><code>script-src</code>: untuk memuat <code>widget.js</code>;</li><li><code>connect-src</code>: untuk mengirim dan menerima pesan.</li></ul>
+<ul><li><code>script-src</code>: untuk memuat <code>widget.js</code>;</li><li><code>connect-src</code>: untuk mengirim dan menerima pesan;</li><li><code>img-src</code>: untuk foto produk yang dikirim bot. Tanpa ini, widget tetap bekerja tetapi foto tidak tampil.</li></ul>
 <p>Bila memakai Turnstile, tambahkan juga <code>https://challenges.cloudflare.com</code> pada <code>script-src</code> dan <code>frame-src</code>.</p>
 <h2 id="turnstile-pada-banyak-website">Turnstile pada banyak website</h2>
 <p>Satu widget Turnstile di Cloudflare bisa mendaftarkan beberapa hostname. Daftarkan semua hostname website di widget itu, lalu:</p>
@@ -60,7 +60,7 @@
 <div class="table-wrap"><table><thead><tr><th>Gejala</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td>Tombol chat tidak muncul</td><td>Kode belum ditempel, cache, atau diblokir CSP</td><td>Periksa pemasangan; buka konsol browser (F12)</td></tr><tr><td>Tombol muncul, pesan &quot;tidak diizinkan&quot;</td><td>Alamat belum didaftarkan, tidak aktif, atau beda <code>www</code></td><td>Daftarkan alamat persis seperti di bilah alamat browser</td></tr><tr><td>Berfungsi di <code>tokoanda.com</code> tetapi tidak di <code>www.tokoanda.com</code></td><td>Dua alamat berbeda</td><td>Daftarkan keduanya</td></tr><tr><td>Pesan terkirim tetapi bot tidak menjawab</td><td>Penyedia AI bermasalah atau batas harian</td><td>Lihat menu Pemakaian AI dan Pemantauan</td></tr><tr><td>Pemeriksaan &quot;tidak bisa dijangkau&quot; padahal website terbuka</td><td>Website memblokir pengunjung otomatis (firewall atau Cloudflare)</td><td>Pemeriksaan gagal tidak berarti pemasangan salah; uji dengan mengirim chat dari browser</td></tr></tbody></table></div>
 </article>
 <footer class="pager"><a href="livechat.html">← Live chat website</a><a href="takeover-dan-handoff.html">Takeover dan handoff →</a></footer>
-<p class="build">Panduan dibangun 2026-12-24 03:17 UTC</p>
+<p class="build">Panduan dibangun 2026-12-24 04:20 UTC</p>
 </main>
 </div>
 <script src="assets/search.js" defer></script>

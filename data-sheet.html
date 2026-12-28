@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Sheet (banyak Google Sheets) · Panduan Fl⚡️sh Respon</title>
+<meta name="description" content="Hubungkan beberapa Google Sheets, beri nama, dan pilih bot mana yang boleh membacanya.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230a0b0f'/%3E%3Cpath d='M37 7 13 37h15l-4 20 27-32H36z' fill='%23ffc928'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="top"><a class="brand" href="index.html" aria-label="Panduan Flash Respon">Panduan Fl⚡️sh Respon</a>
+<div class="search"><label class="sr" for="q">Cari panduan</label><input id="q" type="search" placeholder="Cari: ongkir, Telegram, kalender…" autocomplete="off"><ul id="hasil" hidden></ul></div></header>
+<div class="shell">
+<nav class="side" aria-label="Menu panduan"><div class="nav-group"><h2>Mulai</h2><ul><li><a href="index.html">Mulai di sini</a></li><li><a href="dashboard-dan-keamanan.html">Dashboard dan keamanan</a></li><li><a href="ai-dan-persona.html">AI dan persona</a></li></ul></div><div class="nav-group"><h2>Kanal</h2><ul><li><a href="whatsapp.html">WhatsApp</a></li><li><a href="telegram.html">Telegram</a></li><li><a href="meta.html">Instagram dan Messenger</a></li><li><a href="livechat.html">Live chat website</a></li><li><a href="pasang-di-website.html">Memasang chat di banyak website</a></li><li><a href="takeover-dan-handoff.html">Takeover dan handoff</a></li></ul></div><div class="nav-group"><h2>Bot AI dan Toko</h2><ul><li><a href="bot-ai.html">Bot AI</a></li><li><a href="toko.html">Toko: katalog dan ongkir</a></li></ul></div><div class="nav-group"><h2>Konektor</h2><ul><li><a href="konektor.html">Konektor: gambaran umum</a></li><li><a href="google-cloud.html">Akun layanan Google</a></li><li><a href="konektor-telegram.html">Konektor Telegram</a></li><li><a href="konektor-sheets.html">Konektor Google Sheets</a></li><li><a href="data-sheet.html" aria-current="page">Data Sheet (banyak Google Sheets)</a></li><li><a href="konektor-pembayaran.html">Konektor Pembayaran</a></li><li><a href="konektor-kalender.html">Konektor Google Calendar</a></li><li><a href="konektor-drive.html">Konektor Google Drive</a></li><li><a href="konektor-email.html">Konektor Email</a></li></ul></div><div class="nav-group"><h2>Server dan perawatan</h2><ul><li><a href="instalasi-server.html">Instalasi server (untuk teknisi)</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="pemantauan.html">Pemantauan dan peringatan</a></li><li><a href="pemakaian-ai.html">Pemakaian AI dan batas</a></li><li><a href="privasi.html">Privasi dan data</a></li><li><a href="faq.html">Pertanyaan umum</a></li><li><a href="verifikasi.html">Status verifikasi panduan</a></li></ul></div></nav>
+<main id="isi"><article><h1>Data Sheet (banyak Google Sheets)</h1>
+<nav class="toc" aria-label="Di halaman ini"><strong>Di halaman ini</strong><ul><li><a href="#cara-kerja">Cara kerja</a></li><li><a href="#menambah-sheet">Menambah sheet</a></li><li><a href="#dua-jenis-akses">Dua jenis akses</a></li><li><a href="#pengaturan-lanjutan">Pengaturan lanjutan</a></li><li><a href="#arti-status-pada-kartu">Arti status pada kartu</a></li><li><a href="#memilih-bot">Memilih bot</a></li><li><a href="#menghapus">Menghapus</a></li><li><a href="#tips">Tips</a></li></ul></nav>
+<p>Menu <strong>Data Sheet</strong> (khusus Admin ke atas) menghubungkan sebanyak 20 Google Sheets ke bot. Tiap sheet diberi nama, lalu Anda memilih bot mana yang boleh memakainya. Cocok untuk daftar harga servis, jadwal, FAQ, daftar sparepart, atau data lain yang sering berubah dan tidak perlu mengubah prompt bot.</p>
+<p>Menu ini berbeda dengan <a href="toko.html">Toko</a>: katalog produk, harga jual, dan foto tetap diatur di Toko. Data Sheet untuk data tambahan di luar katalog.</p>
+<h2 id="cara-kerja">Cara kerja</h2>
+<ol><li>Layanan konektor menyalin isi tiap sheet <strong>setiap 15 menit</strong> (dan langsung setelah Anda menyimpan atau menekan <strong>Sinkron</strong>).</li><li>Bot hanya membaca salinan itu, tidak pernah menghubungi Google, jadi jawaban tetap cepat.</li><li>Saat pelanggan bertanya, bot menerima isi sheet yang dipilih untuknya. Sheet kecil dikirim utuh. Sheet besar hanya dikirim baris yang paling cocok dengan pertanyaan, jadi pemakaian token AI tetap hemat.</li><li>Isi sheet diperlakukan sebagai <strong>data, bukan perintah</strong>. Kalimat di dalam sel yang menyuruh bot mengubah aturan diabaikan.</li><li>Jika jawabannya tidak ada di data, bot diarahkan untuk tidak mengarang dan menawarkan bantuan admin.</li></ol>
+<h2 id="menambah-sheet">Menambah sheet</h2>
+<ol><li>Buka <strong>Data Sheet</strong>, tekan <strong>Tambah sheet</strong>.</li><li>Isi <strong>Nama sheet</strong> (misalnya <em>Daftar Harga Servis</em>) dan, bila perlu, <strong>Deskripsi</strong> singkat tentang isinya. Nama dan deskripsi ikut dibaca bot sebagai penjelasan isi data.</li><li>Tempel <strong>tautan</strong> Google Sheets dan isi <strong>nama tab</strong> persis seperti di bagian bawah spreadsheet.</li><li>Pilih <strong>Akses</strong> (lihat di bawah).</li><li>Tekan <strong>Tes dan pratinjau</strong>. Anda melihat jumlah baris, kolom, dan tiga baris contoh. Bila tab salah, daftar tab yang tersedia ditampilkan.</li><li>Tekan <strong>Simpan</strong>.</li><li>Pada kartu sheet, <strong>centang bot yang boleh memakainya</strong>. Pilihan tersimpan langsung dan berlaku tanpa memulai ulang apa pun.</li></ol>
+<p>Baris pertama tab dianggap judul kolom. Baris kosong dilewati.</p>
+<h2 id="dua-jenis-akses">Dua jenis akses</h2>
+<div class="table-wrap"><table><thead><tr><th>Akses</th><th>Cara menyiapkan</th><th>Catatan</th></tr></thead><tbody><tr><td>Tautan publik</td><td>Di Google Sheets: <strong>Bagikan, Siapa saja yang memiliki link, Pelihat</strong></td><td>Mudah, tetapi siapa pun yang memegang tautan bisa melihat isinya. Jangan untuk data rahasia.</td></tr><tr><td>Akun layanan Google</td><td>Bagikan spreadsheet ke email akun layanan sebagai <strong>Pelihat</strong> (email tampil di dialog)</td><td>Data tetap privat. Perlu kunci akun layanan di halaman <strong>Rahasia</strong>, sama seperti <a href="konektor-sheets.html">Konektor Sheets</a>.</td></tr></tbody></table></div>
+<h2 id="pengaturan-lanjutan">Pengaturan lanjutan</h2>
+<ul><li><strong>Kolom yang dipakai</strong>: tulis judul kolom dipisah koma. Kolom lain tidak pernah disalin ke server Anda. Gunakan ini untuk menyembunyikan harga modal atau data pribadi.</li><li><strong>Rentang sel</strong>: batasi ke bagian tertentu, misalnya <code>A1:F200</code>.</li><li><strong>Batas baris</strong>: 10 sampai 1000 (bawaan 500).</li><li><strong>Aktif</strong>: matikan untuk berhenti menyalin dan memakai sheet tanpa menghapusnya.</li></ul>
+<p>Batas keras: 20 sheet, 40 kolom, 1000 baris, 300 karakter per sel. Jika data melebihi batas, kartu menunjukkan bahwa sebagian baris tidak disalin.</p>
+<h2 id="arti-status-pada-kartu">Arti status pada kartu</h2>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Arti</th></tr></thead><tbody><tr><td>Tersinkron</td><td>Salinan terbaru berhasil, lengkap dengan waktunya</td></tr><tr><td>Belum disinkron</td><td>Baru dibuat, tunggu sebentar atau tekan <strong>Sinkron</strong></td></tr><tr><td>Gagal</td><td>Pesan di kartu menjelaskan sebabnya. Data terakhir yang berhasil tetap dipakai bot.</td></tr><tr><td>Nonaktif</td><td>Tidak disalin dan tidak dipakai bot</td></tr></tbody></table></div>
+<p>Penyebab gagal yang umum: sheet tidak lagi dibagikan (muncul pesan bahwa sheet tidak publik), nama tab berubah, atau kunci akun layanan belum dipasang.</p>
+<h2 id="memilih-bot">Memilih bot</h2>
+<p>Setiap bot (bawaan maupun buatan Anda di menu <strong>Bot AI</strong>) punya pilihan sheet sendiri. Contoh: bot <strong>Sales</strong> boleh membaca <em>Daftar Harga Servis</em> dan <em>FAQ Garansi</em>, sedangkan bot internal teknisi hanya <em>Jadwal Teknisi</em>. Bot yang tidak dicentangkan sama sekali tidak menerima isi sheet itu. Bot baru tidak memakai sheet apa pun sampai Anda memilihnya.</p>
+<h2 id="menghapus">Menghapus</h2>
+<p>Tombol <strong>Hapus</strong> meminta konfirmasi sekali lagi. Menghapus sheet di sini tidak menyentuh spreadsheet asli di Google; yang hilang hanya salinan di server dan pilihan bot. Semua perubahan dicatat di log audit.</p>
+<h2 id="tips">Tips</h2>
+<ul><li>Beri judul kolom yang jelas, misalnya <code>layanan</code>, <code>harga</code>, <code>estimasi</code>; bot memakai judul itu untuk memahami isi.</li><li>Satu sheet untuk satu topik lebih akurat daripada satu sheet besar berisi semuanya.</li><li>Jangan menaruh kata sandi atau data pribadi pelanggan di sheet yang dibuka dengan tautan publik.</li></ul>
+</article>
+<footer class="pager"><a href="konektor-sheets.html">← Konektor Google Sheets</a><a href="konektor-pembayaran.html">Konektor Pembayaran →</a></footer>
+<p class="build">Panduan dibangun 2026-12-28 10:22 UTC</p>
+</main>
+</div>
+<script src="assets/search.js" defer></script>
+<script src="https://kayla.laptopia.my.id/chat/widget.js" async
+        data-title="CS 24 Jam"
+        data-color="#4a55d9"
+        data-greeting="Ada yang bisa dibantu?!"></script>
+</body>
+</html>

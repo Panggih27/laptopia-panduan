@@ -26,7 +26,7 @@
 <h2 id="dua-jenis-akses">Dua jenis akses</h2>
 <div class="table-wrap"><table><thead><tr><th>Akses</th><th>Cara menyiapkan</th><th>Catatan</th></tr></thead><tbody><tr><td>Tautan publik</td><td>Di Google Sheets: <strong>Bagikan, Siapa saja yang memiliki link, Pelihat</strong></td><td>Mudah, tetapi siapa pun yang memegang tautan bisa melihat isinya. Jangan untuk data rahasia.</td></tr><tr><td>Akun layanan Google</td><td>Bagikan spreadsheet ke email akun layanan sebagai <strong>Pelihat</strong> (email tampil di dialog)</td><td>Data tetap privat. Perlu kunci akun layanan di halaman <strong>Rahasia</strong>, sama seperti <a href="konektor-sheets.html">Konektor Sheets</a>.</td></tr></tbody></table></div>
 <h2 id="pengaturan-lanjutan">Pengaturan lanjutan</h2>
-<ul><li><strong>Kolom yang dipakai</strong>: tulis judul kolom dipisah koma. Kolom lain tidak pernah disalin ke server Anda. Gunakan ini untuk menyembunyikan harga modal atau data pribadi.</li><li><strong>Rentang sel</strong>: batasi ke bagian tertentu, misalnya <code>A1:F200</code>.</li><li><strong>Batas baris</strong>: 10 sampai 1000 (bawaan 500).</li><li><strong>Aktif</strong>: matikan untuk berhenti menyalin dan memakai sheet tanpa menghapusnya.</li></ul>
+<ul><li><strong>Kolom yang dipakai</strong>: tulis judul kolom dipisah koma. Kolom lain tidak pernah disalin ke server Anda. Gunakan ini untuk menyembunyikan harga modal atau data pribadi.</li><li><strong>Rentang sel</strong>: batasi ke bagian tertentu, misalnya <code>A1:F200</code>.</li><li><strong>Batas baris</strong>: 10 sampai 1000 (bawaan 500). Biasanya yang dibaca baris paling atas. Centang <strong>Baca baris paling bawah (terbaru) saja</strong> bila data baru ditambahkan di bagian bawah; misalnya batas 100 berarti bot membaca 100 baris terakhir.</li><li><strong>Aktif</strong>: matikan untuk berhenti menyalin dan memakai sheet tanpa menghapusnya.</li></ul>
 <p>Batas keras: 20 sheet, 40 kolom, 1000 baris, 300 karakter per sel. Jika data melebihi batas, kartu menunjukkan bahwa sebagian baris tidak disalin.</p>
 <h2 id="arti-status-pada-kartu">Arti status pada kartu</h2>
 <div class="table-wrap"><table><thead><tr><th>Status</th><th>Arti</th></tr></thead><tbody><tr><td>Tersinkron</td><td>Salinan terbaru berhasil, lengkap dengan waktunya</td></tr><tr><td>Belum disinkron</td><td>Baru dibuat, tunggu sebentar atau tekan <strong>Sinkron</strong></td></tr><tr><td>Gagal</td><td>Pesan di kartu menjelaskan sebabnya. Data terakhir yang berhasil tetap dipakai bot.</td></tr><tr><td>Nonaktif</td><td>Tidak disalin dan tidak dipakai bot</td></tr></tbody></table></div>
@@ -39,7 +39,7 @@
 <ul><li>Beri judul kolom yang jelas, misalnya <code>layanan</code>, <code>harga</code>, <code>estimasi</code>; bot memakai judul itu untuk memahami isi.</li><li>Satu sheet untuk satu topik lebih akurat daripada satu sheet besar berisi semuanya.</li><li>Jangan menaruh kata sandi atau data pribadi pelanggan di sheet yang dibuka dengan tautan publik.</li></ul>
 </article>
 <footer class="pager"><a href="konektor-sheets.html">← Konektor Google Sheets</a><a href="konektor-pembayaran.html">Konektor Pembayaran →</a></footer>
-<p class="build">Panduan dibangun 2026-12-28 10:22 UTC</p>
+<p class="build">Panduan dibangun 2026-12-29 03:20 UTC</p>
 </main>
 </div>
 <script src="assets/search.js" defer></script>
